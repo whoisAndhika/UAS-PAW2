@@ -83,7 +83,11 @@ app.use(errorHandler);
 mongoose.connect(process.env.DB_URI)
   .then(() => {
     console.log('Terhubung ke MongoDB: ' + process.env.DB_URI);
-    app.listen(PORT, () => console.log(`Server AgroForge berjalan di http://localhost:${PORT}`));
+    if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => console.log(`Server berjalan di port ${PORT}`));
+}
+
+module.exports = app;
   })
   .catch((err) => {
     console.error('Gagal terhubung ke MongoDB:', err.message);
